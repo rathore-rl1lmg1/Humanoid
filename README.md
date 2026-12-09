@@ -1,10 +1,20 @@
 # Humanoid for Isaac Lab
 
-This repository is for algorithm development for a humanoid in Isaac Lab, growing toward full loco-manipulation. Current contents: a fixed-base humanoid torso
-with two teleoperation modes:
+Algorithm development for a humanoid robot in [Isaac Lab](https://github.com/isaac-sim/IsaacLab), working toward
+full loco-manipulation.
 
-- **Keyboard**: Cartesian wrist control with damped-least-squares differential IK, or joint-by-joint control.
-- **Quest 2 hand tracking**: ALVR/OpenXR input retargeted with Pink IK.
+The first stage is the **upper body**: a fixed-base humanoid torso with two arms, and a set of teleoperation
+programs to drive it, test it and collect demonstrations for training torso and arm skills.
+
+### Teleoperation programs
+
+| Mode (`--control_mode`) | Input | How it moves the robot |
+|---|---|---|
+| `differential_ik` (default) | Keyboard | Moves each wrist in x/y/z and roll/pitch/yaw; damped-least-squares differential IK solves both arms, and the torso has its own yaw/pitch/roll keys. A wrist holds its last goal after you release the key. |
+| `each_joint` | Keyboard | Select one joint at a time and jog it directly, for checking joint ranges and poses |
+| `pink_xr` | Meta Quest 2 (ALVR + OpenXR) | Your hand poses are retargeted to the robot's wrists and solved with Pink (pinocchio) IK |
+
+All three modes share one scene (robot, ground, light; no objects) and start from `teleop/teleop.py`.
 
 Full usage, key maps and options are in [`humanoid/README.md`](humanoid/README.md) and
 [`humanoid/HUMANOID_DOC.md`](humanoid/HUMANOID_DOC.md).

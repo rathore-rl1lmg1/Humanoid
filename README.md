@@ -157,4 +157,4 @@ poses, the commanded joint targets and (with objects in the scene) camera images
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE). Copyright 2026 [rathore-rl1lmg1](https://github.com/rathore-rl1lmg1).

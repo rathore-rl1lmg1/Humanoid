@@ -157,4 +157,4 @@ poses, the commanded joint targets and (with objects in the scene) camera images
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE).
